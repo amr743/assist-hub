@@ -15,19 +15,11 @@ export async function POST(req: Request) {
     body: form
   });
   const data = await resp.json();
-  // Optionally persist the transcription to Dataverse
-  try {
-    if (process.env.DATAVERSE_URL) {
-      const { callDataverse } = await import('../../../../utils/dataverse');
-      // Determine agent ID from header or env; Dataverse expects a lookup in odata bind format
-      const agentHeader = req.headers.get('x-agent-id');
-      const agentId = agentHeader || process.env.DEFAULT_AGENT_ID;
-      const body: any = { c51_text: data.text || '', c51_audioUrl: '' };
-      if (agentId) body['c51_agent@odata.bind'] = `/systemusers(${agentId})`;
-      await callDataverse('c51_transcriptions', { method: 'POST', body });
-    }
-  } catch (err) {
-    console.error('Failed to insert transcription into Dataverse', err);
-  }
+  // NOTE: In the Netlify edition of AssistHub, there is no backend database.  In a
+  // previous version, this handler attempted to persist the transcription to a
+  // Dataverse table if `DATAVERSE_URL` was configured.  Because the Netlify
+  // deployment runs in a serverless environment without access to Dataverse,
+  // that logic has been removed.  If you need to save transcripts, consider
+  // forwarding them to your own API or storage service here.
   return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 }
