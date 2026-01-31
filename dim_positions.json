@@ -1,0 +1,104 @@
+[
+  {
+    "positionName":"Business line manager",
+    "positionKey":"business-line-manager",
+    "seniorityRank":1,
+    "isLeaf":null
+  },
+  {
+    "positionName":"Admin",
+    "positionKey":"admin",
+    "seniorityRank":2,
+    "isLeaf":null
+  },
+  {
+    "positionName":"operation manager",
+    "positionKey":"operation-manager",
+    "seniorityRank":3,
+    "isLeaf":null
+  },
+  {
+    "positionName":"team leader",
+    "positionKey":"team-leader",
+    "seniorityRank":4,
+    "isLeaf":null
+  },
+  {
+    "positionName":"coach",
+    "positionKey":"coach",
+    "seniorityRank":5,
+    "isLeaf":null
+  },
+  {
+    "positionName":"scenior agent",
+    "positionKey":"scenior-agent",
+    "seniorityRank":6,
+    "isLeaf":null
+  },
+  {
+    "positionName":"agent",
+    "positionKey":"agent",
+    "seniorityRank":7,
+    "isLeaf":null
+  },
+  {
+    "positionName":"L&D manager",
+    "positionKey":"l-d-manager",
+    "seniorityRank":8,
+    "isLeaf":null
+  },
+  {
+    "positionName":"trainer",
+    "positionKey":"trainer",
+    "seniorityRank":9,
+    "isLeaf":null
+  },
+  {
+    "positionName":"trainees",
+    "positionKey":"trainees",
+    "seniorityRank":10,
+    "isLeaf":null
+  },
+  {
+    "positionName":"New bot camp",
+    "positionKey":"new-bot-camp",
+    "seniorityRank":11,
+    "isLeaf":null
+  },
+  {
+    "positionName":"quality",
+    "positionKey":"quality",
+    "seniorityRank":12,
+    "isLeaf":null
+  },
+  {
+    "positionName":"analyst",
+    "positionKey":"analyst",
+    "seniorityRank":13,
+    "isLeaf":null
+  },
+  {
+    "positionName":"SME",
+    "positionKey":"sme",
+    "seniorityRank":14,
+    "isLeaf":null
+  },
+  {
+    "positionName":"business support",
+    "positionKey":"business-support",
+    "seniorityRank":15,
+    "isLeaf":null
+  },
+  {
+    "positionName":"RTA",
+    "positionKey":"rta",
+    "seniorityRank":16,
+    "isLeaf":null
+  },
+  {
+    "positionName":"reporting",
+    "positionKey":"reporting",
+    "seniorityRank":17,
+    "isLeaf":null
+  }
+]

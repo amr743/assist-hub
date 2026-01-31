@@ -1,0 +1,11 @@
+
+-- === Org / HR Measures ===
+Headcount = DISTINCTCOUNT(Employee[employeeKey])
+Units = DISTINCTCOUNT(OrganizationUnit[orgUnitKey])
+Positions = DISTINCTCOUNT(Position[positionKey])
+Assignments = COUNTROWS(OrgAssignment)
+Primary Headcount = CALCULATE([Headcount], OrgAssignment[isPrimary] = TRUE())
+Span of Control (Avg) = AVERAGEX(VALUES(Employee[employeeKey]), 
+    VAR mgr = SELECTEDVALUE(Employee[employeeKey])
+    RETURN CALCULATE(DISTINCTCOUNT(Employee[employeeKey]), Employee[managerId] = mgr)
+)

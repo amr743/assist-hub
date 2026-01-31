@@ -1,0 +1,350 @@
+{
+  "tables": [
+    {
+      "name": "Package",
+      "description": "Commercial package definitions",
+      "primaryNameColumn": "packageName",
+      "columns": [
+        {
+          "name": "packageName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "packageKey",
+          "type": "String",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "SupportGroup",
+      "description": "SS/LP/CC employee groups",
+      "primaryNameColumn": "groupName",
+      "columns": [
+        {
+          "name": "groupName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "groupKey",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "Choice",
+          "choices": [
+            "SS",
+            "LP",
+            "CC"
+          ],
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Employee",
+      "description": "EGSS/EGLP/CC CRM accounts",
+      "primaryNameColumn": "employeeName",
+      "columns": [
+        {
+          "name": "employeeName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "employeeKey",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "Choice",
+          "choices": [
+            "SS",
+            "LP",
+            "CC"
+          ],
+          "required": true
+        },
+        {
+          "name": "groupId",
+          "type": "Lookup",
+          "target": "SupportGroup"
+        },
+        {
+          "name": "managerId",
+          "type": "Lookup",
+          "target": "Employee"
+        },
+        {
+          "name": "positionId",
+          "type": "Lookup",
+          "target": "Position"
+        },
+        {
+          "name": "unitId",
+          "type": "Lookup",
+          "target": "OrganizationUnit"
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "description": "All students in EGLP cluster",
+      "primaryNameColumn": "studentName",
+      "columns": [
+        {
+          "name": "studentName",
+          "type": "String"
+        },
+        {
+          "name": "studentKey",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "level",
+          "type": "String"
+        },
+        {
+          "name": "registrationDate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "planFixedType",
+          "type": "Choice",
+          "choices": [
+            "Fixed",
+            "Unfixed",
+            "Missing",
+            "-99",
+            "0",
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "fixedPlansCount",
+          "type": "Number"
+        },
+        {
+          "name": "totalCards",
+          "type": "Number"
+        },
+        {
+          "name": "packageId",
+          "type": "Lookup",
+          "target": "Package"
+        }
+      ]
+    },
+    {
+      "name": "StudentAssignment",
+      "description": "Current assignment of SS/LP/CC employees and last notes",
+      "primaryNameColumn": "name",
+      "columns": [
+        {
+          "name": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "type": "Lookup",
+          "target": "Student",
+          "required": true
+        },
+        {
+          "name": "ssGroupId",
+          "type": "Lookup",
+          "target": "SupportGroup"
+        },
+        {
+          "name": "ssEmployeeId",
+          "type": "Lookup",
+          "target": "Employee"
+        },
+        {
+          "name": "ssLastNoteDate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "lpGroupId",
+          "type": "Lookup",
+          "target": "SupportGroup"
+        },
+        {
+          "name": "lpEmployeeId",
+          "type": "Lookup",
+          "target": "Employee"
+        },
+        {
+          "name": "lpLastNoteDate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "ccGroupId",
+          "type": "Lookup",
+          "target": "SupportGroup"
+        },
+        {
+          "name": "ccEmployeeId",
+          "type": "Lookup",
+          "target": "Employee"
+        }
+      ]
+    },
+    {
+      "name": "StudentConsumptionBilling",
+      "description": "Per-student monthly consumption & billing snapshot",
+      "primaryNameColumn": "name",
+      "columns": [
+        {
+          "name": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "studentId",
+          "type": "Lookup",
+          "target": "Student",
+          "required": true
+        },
+        {
+          "name": "classConsLastMonth",
+          "type": "Number"
+        },
+        {
+          "name": "classConsThisMonth",
+          "type": "Number"
+        },
+        {
+          "name": "firstLargeOrderDate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "latestRenewalTime",
+          "type": "DateOnly"
+        }
+      ]
+    },
+    {
+      "name": "Position",
+      "description": "Organization positions/roles with optional parent hierarchy",
+      "primaryNameColumn": "positionName",
+      "columns": [
+        {
+          "name": "positionName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "positionKey",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "seniorityRank",
+          "type": "Number"
+        },
+        {
+          "name": "isLeaf",
+          "type": "Boolean"
+        },
+        {
+          "name": "parentPositionId",
+          "type": "Lookup",
+          "target": "Position"
+        }
+      ]
+    },
+    {
+      "name": "OrganizationUnit",
+      "description": "Departments/Teams/Groups for the org structure",
+      "primaryNameColumn": "orgUnitName",
+      "columns": [
+        {
+          "name": "orgUnitName",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "orgUnitKey",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "unitType",
+          "type": "Choice",
+          "choices": [
+            "Department",
+            "Team",
+            "Program",
+            "SS Group",
+            "LP Group",
+            "CC Group"
+          ]
+        },
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "parentOrgUnitId",
+          "type": "Lookup",
+          "target": "OrganizationUnit"
+        }
+      ]
+    },
+    {
+      "name": "OrgAssignment",
+      "description": "Assignment of Employees to Organization Units and Positions over time",
+      "primaryNameColumn": "name",
+      "columns": [
+        {
+          "name": "name",
+          "type": "String",
+          "required": true
+        },
+        {
+          "name": "employeeId",
+          "type": "Lookup",
+          "target": "Employee",
+          "required": true
+        },
+        {
+          "name": "orgUnitId",
+          "type": "Lookup",
+          "target": "OrganizationUnit",
+          "required": true
+        },
+        {
+          "name": "positionId",
+          "type": "Lookup",
+          "target": "Position"
+        },
+        {
+          "name": "isPrimary",
+          "type": "Boolean"
+        },
+        {
+          "name": "startDate",
+          "type": "DateOnly"
+        },
+        {
+          "name": "endDate",
+          "type": "DateOnly"
+        }
+      ]
+    }
+  ]
+}
