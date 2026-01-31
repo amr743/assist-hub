@@ -1,0 +1,15 @@
+# Netlify configuration for the 51Talk AssistHub Next.js app
+
+[build]
+  # Use pnpm to build the Next.js app
+  command = "pnpm build"
+  # The `.next` directory is the default publish folder for Next.js
+  publish = ".next"
+
+[[plugins]]
+  # Enable Netlify's Next.js runtime to handle API routes and SSR
+  package = "@netlify/plugin-nextjs"
+
+[functions]
+  # Directory for Netlify Functions if you wish to add any custom functions
+  directory = "netlify/functions"
